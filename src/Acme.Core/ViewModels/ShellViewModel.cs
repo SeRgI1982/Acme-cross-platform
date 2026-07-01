@@ -55,7 +55,7 @@ namespace Acme.Core.ViewModels
             }
             catch (Exception ex)
             {
-                _logger.LogError("Unable to load videos.", ex);
+                _logger.LogError(ex, "Unable to load videos.");
                 await _dialogService.ShowMessageAsync("Error", "Unable to load videos.");
             }
             finally

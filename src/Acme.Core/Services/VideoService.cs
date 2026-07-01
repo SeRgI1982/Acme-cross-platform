@@ -32,7 +32,7 @@ namespace Acme.Core.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError("Unable to gather videos.", ex);
+                _logger.LogError(ex, "Unable to gather videos.");
                 throw;
             }
         }
