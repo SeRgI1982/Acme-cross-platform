@@ -18,6 +18,14 @@ namespace Acme.App.Pages
             DataContext = Ioc.Default.GetRequiredService<IShellViewModel>();
         }
 
+        private void ShellPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is IShellViewModel vm && vm.InitializeCommand.CanExecute(null))
+            {
+                vm.InitializeCommand.Execute(null);
+            }
+        }
+
         public Visibility NullToVisibility(object value) => value == null ? Visibility.Collapsed : Visibility.Visible;
     }
 }

@@ -1,5 +1,5 @@
-# .NET Version Upgrade Progress
-
+**Progress**: 3/7 tasks complete <progress value="43" max="100"></progress> 43%
+**Progress**: 2/7 tasks complete <progress value="29" max="100"></progress> 29%
 **Progress**: 2/7 tasks complete <progress value="29" max="100"></progress> 29%
 **Progress**: 1/7 tasks complete <progress value="14" max="100"></progress> 14%
 **Progress**: 1/7 tasks complete <progress value="14" max="100"></progress> 14%
@@ -8,8 +8,8 @@
 
 - ✅ 01-prerequisites-and-baseline: Verify SDK/tooling and establish net10 baseline ([Content](tasks/01-prerequisites-and-baseline/task.md), [Progress](tasks/01-prerequisites-and-baseline/progress-details.md))
 - ✅ 02-enable-central-package-management: Introduce centralized package version management ([Content](tasks/02-enable-central-package-management/task.md), [Progress](tasks/02-enable-central-package-management/progress-details.md))
-- 🔄 02-enable-central-package-management: Introduce centralized package version management ([Content](tasks/02-enable-central-package-management/task.md))
-- 🔲 02-enable-central-package-management: Introduce centralized package version management
+- ✅ 03-upgrade-acme-app-winforms: Upgrade Acme.App to net10 with package/API compatibility fixes ([Content](tasks/03-upgrade-acme-app-winforms/task.md), [Progress](tasks/03-upgrade-acme-app-winforms/progress-details.md))
+- 🔄 03-upgrade-acme-app-winforms: Upgrade Acme.App to net10 with package/API compatibility fixes ([Content](tasks/03-upgrade-acme-app-winforms/task.md))
 - 🔲 03-upgrade-acme-app-winforms: Upgrade Acme.App to net10 with package/API compatibility fixes
 - 🔲 04-upgrade-acme-app-maui: Upgrade MAUI app to net10 targets while preserving Windows 10 compatibility
 - 🔲 05-upgrade-acme-app-wpf: Upgrade WPF app and resolve high-volume API/package incompatibilities
