@@ -3,11 +3,12 @@
   "operationId": "86e2e015-96cd-4ec8-a611-128eec7d7e79",
   "description": "Upgrade .NET projects to newer .NET versions, including guidance on current release status, support lifecycle (LTS/STS), and recommended upgrade targets.",
   "startTime": "2026-07-01T07:23:05.2267451Z",
-  "lastUpdateTime": "2026-07-01T07:28:23.2552156Z",
+  "lastUpdateTime": "2026-07-01T07:36:27.8554691Z",
   "properties": {
     "UpgradeTargetFramework": "net10.0",
     "taskStates": {
-      "01-prerequisites-and-baseline": "Completed"
+      "01-prerequisites-and-baseline": "Completed",
+      "02-enable-central-package-management": "Completed"
     }
   },
   "folderPath": ""
