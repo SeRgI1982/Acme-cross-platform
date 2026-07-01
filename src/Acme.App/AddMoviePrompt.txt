@@ -1,0 +1,33 @@
+In the Acme.App codebase, implement the full end-to-end "Add Movie" feature across frontend and backend. Do not touch unrelated code.
+
+## What to build
+
+**Frontend**
+
+1. Below the existing movies list, add an **Add** button that binds to a new `AddMovieCommand` (or equivalent command/relay-command) on the related ViewModel.
+
+2. The command handler opens an "Add Movie" dialogue via an abstraction (e.g. an `IDialogService` interface injected into the ViewModel — do not instantiate the dialogue directly in the VM). Use whatever dialogue abstraction pattern already exists in the project; if none exists, introduce a minimal one.
+
+3. The dialogue:
+   - Header: **"Add new movie"**
+   - Fields: Title (mandatory), Bullet Text, Description, Duration in Minutes, URL to Movie Poster
+   - The **OK** button is disabled until Title contains a non-empty value
+   - On **OK**: collect the field values and pass them back to the ViewModel/caller
+   - On **Cancel**: close without action
+
+4. After the dialogue returns data, send it to the backend via the appropriate API call (POST). On success, append the newly created movie to the bottom of the movies list. On failure, display a confirmation/error dialogue with the error message returned from the backend.
+
+**Backend**
+
+5. Create a new POST endpoint (e.g. `POST /api/movies`) that accepts the movie payload (Title, BulletText, Description, DurationMinutes, PosterUrl).
+
+6. Re-validate the payload on the backend (Title is required at minimum). If validation passes, persist the movie to the store and return the created movie object. If validation fails or any error occurs, return an appropriate error response.
+
+## Constraints
+
+- Follow every existing architectural pattern in the project (naming conventions, project structure, DI registration, data-access patterns, error handling).
+- Match the language, framework, and libraries already in use — do not introduce new dependencies unless strictly necessary.
+- Scope the change to what is described: do not refactor unrelated code.
+- If there are existing model classes, services, or repository patterns for movies, extend them rather than creating parallel ones.
+
+Produce all necessary files and modifications: ViewModel, command, dialogue abstraction + concrete implementation, API endpoint, any required DTOs/models, and DI registrations. For each file changed or created, show the full relevant code.
