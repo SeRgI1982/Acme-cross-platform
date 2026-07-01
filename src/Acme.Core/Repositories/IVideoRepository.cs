@@ -7,5 +7,7 @@ namespace Acme.Core.Repositories
         public Task<IEnumerable<Video>> GetVideosAsync();
 
         public Task<Video?> GetVideoByIdAsync(string id);
+
+        public Task<Video> CreateVideoAsync(CreateVideoRequest request);
     }
 }

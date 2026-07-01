@@ -64,5 +64,25 @@ namespace Acme.Infrastructure.Repositories
             var videos = await GetVideosAsync();
             return videos.FirstOrDefault(video => string.Equals(video.Id, id, StringComparison.OrdinalIgnoreCase));
         }
+
+        public Task<Video> CreateVideoAsync(CreateVideoRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request?.Title))
+            {
+                throw new InvalidOperationException("Title is required.");
+            }
+
+            var video = new Video
+            {
+                Id = Guid.NewGuid().ToString("N"),
+                Title = request.Title,
+                BulletText = request.BulletText,
+                Description = request.Description,
+                Duration = request.DurationMinutes,
+                ArtUrl = request.PosterUrl
+            };
+
+            return Task.FromResult(video);
+        }
     }
 }

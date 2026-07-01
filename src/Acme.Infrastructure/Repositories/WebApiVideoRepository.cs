@@ -5,6 +5,7 @@ using AutoMapper;
 using CommunityToolkit.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace Acme.Infrastructure.Repositories
 {
@@ -52,6 +53,67 @@ namespace Acme.Infrastructure.Repositories
 
             var model = _mapper.Map<Video>(dto);
             return model;
+        }
+
+        public async Task<Video> CreateVideoAsync(CreateVideoRequest request)
+        {
+            Guard.IsNotNull(request);
+
+            var dto = _mapper.Map<CreateVideoDto>(request);
+            using var response = await _client.PostAsJsonAsync("api/videos", dto);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorMessage = await TryExtractErrorMessageAsync(response);
+                throw new InvalidOperationException(errorMessage);
+            }
+
+            var createdDto = await response.Content.ReadFromJsonAsync<VideoDto>();
+            if (createdDto is null)
+            {
+                throw new InvalidOperationException("The server returned an empty response.");
+            }
+
+            return _mapper.Map<Video>(createdDto);
+        }
+
+        private static async Task<string> TryExtractErrorMessageAsync(HttpResponseMessage response)
+        {
+            var responseContent = await response.Content.ReadAsStringAsync();
+            if (string.IsNullOrWhiteSpace(responseContent))
+            {
+                return $"Request failed with status code {(int)response.StatusCode}.";
+            }
+
+            try
+            {
+                var problem = JsonSerializer.Deserialize<ProblemDetailsDto>(responseContent, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+                if (!string.IsNullOrWhiteSpace(problem?.Detail))
+                {
+                    return problem.Detail;
+                }
+
+                if (!string.IsNullOrWhiteSpace(problem?.Title))
+                {
+                    return problem.Title;
+                }
+            }
+            catch
+            {
+            }
+
+            return responseContent;
+        }
+
+        private class ProblemDetailsDto
+        {
+            public string? Title { get; set; }
+
+            public string? Detail { get; set; }
         }
     }
 }

@@ -52,5 +52,21 @@ namespace Acme.Core.Services
                 throw;
             }
         }
+
+        public async Task<Video> CreateVideoAsync(CreateVideoRequest request)
+        {
+            Guard.IsNotNull(request);
+
+            try
+            {
+                var video = await _repository.CreateVideoAsync(request);
+                return video;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unable to create video with title '{title}'.", request.Title);
+                throw;
+            }
+        }
     }
 }

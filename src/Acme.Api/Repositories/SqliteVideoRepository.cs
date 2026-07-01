@@ -37,6 +37,26 @@ namespace Acme.Api.Repositories
             return entity is null ? null : MapToModel(entity);
         }
 
+        public async Task<Video> CreateVideoAsync(CreateVideoRequest request)
+        {
+            await using var dbContext = await _dbContextFactory.CreateDbContextAsync();
+
+            var entity = new VideoEntity
+            {
+                Id = Guid.NewGuid().ToString("N"),
+                Title = request.Title,
+                BulletText = request.BulletText,
+                Description = request.Description,
+                RunningTime = request.DurationMinutes,
+                ArtUrl = request.PosterUrl
+            };
+
+            dbContext.Videos.Add(entity);
+            await dbContext.SaveChangesAsync();
+
+            return MapToModel(entity);
+        }
+
         private static Video MapToModel(VideoEntity entity)
         {
             return new Video

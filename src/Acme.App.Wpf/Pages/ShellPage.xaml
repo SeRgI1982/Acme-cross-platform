@@ -45,6 +45,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <TextBlock FontSize="14"
                                    Style="{StaticResource TitleStyle}"
@@ -99,6 +100,13 @@
                   ScrollViewer.VerticalScrollBarVisibility="Auto"
                   SelectedItem="{Binding SelectedVideo, Mode=TwoWay}" />
 
+        <Button Grid.Row="2"
+                Grid.Column="0"
+                Margin="24,12,24,24"
+                Command="{Binding AddMovieCommand}"
+                HorizontalAlignment="Stretch"
+                Content="Add" />
+
         <Grid Grid.Row="1"
               Grid.Column="0"
               HorizontalAlignment="Stretch"
@@ -118,13 +126,13 @@
         </Grid>
 
         <Border Grid.Row="0"
-                Grid.RowSpan="2"
+                Grid.RowSpan="3"
                 Grid.Column="1"
                 Width="1"
                 Background="Gray" />
 
         <ContentControl Grid.Row="0"
-                        Grid.RowSpan="2"
+                        Grid.RowSpan="3"
                         Grid.Column="2"
                         Margin="24"
                         Padding="24"
