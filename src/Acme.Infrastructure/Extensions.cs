@@ -9,7 +9,7 @@ namespace Acme.Infrastructure
     {
         public static IServiceCollection AddAcmeInfrastructure(this IServiceCollection services)
         {
-            services.AddSingleton<IMapper>(new Mapper(new MapperConfiguration(cfg => cfg.AddProfile<InfrastructureMappingProfile>())))
+            services.AddAutoMapper(opt => opt.AddProfile<InfrastructureMappingProfile>())
                     //.AddSingleton<IVideoRepository, InMemoryVideoRepository>()
                     .AddSingleton<IVideoRepository, FileVideoRepository>();
                     //.AddHttpClient<IVideoRepository, WebApiVideoRepository>(
