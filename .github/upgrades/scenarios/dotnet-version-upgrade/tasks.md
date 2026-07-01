@@ -2,11 +2,11 @@
 
 ## Overview
 
-This scenario upgrades the Acme.App solution from .NET 8 to .NET 10 using a Top-Down strategy with centralized package management. Execution prioritizes application heads first, preserves MAUI Windows 10 compatibility, then finalizes shared libraries and full validation.
+**Progress**: 1/7 tasks complete <progress value="14" max="100"></progress> 14%
 **Progress**: 0/7 tasks complete <progress value="0" max="100"></progress> 0%
 **Progress**: 0/7 tasks complete <progress value="0" max="100"></progress> 0%
 
-## Tasks
+- ✅ 01-prerequisites-and-baseline: Verify SDK/tooling and establish net10 baseline ([Content](tasks/01-prerequisites-and-baseline/task.md), [Progress](tasks/01-prerequisites-and-baseline/progress-details.md))
 - 🔄 01-prerequisites-and-baseline: Verify SDK/tooling and establish net10 baseline ([Content](tasks/01-prerequisites-and-baseline/task.md))
 - 🔲 01-prerequisites-and-baseline: Verify SDK/tooling and establish net10 baseline
 - 🔲 02-enable-central-package-management: Introduce centralized package version management
