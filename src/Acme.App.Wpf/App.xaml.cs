@@ -7,7 +7,6 @@ using Acme.Infrastructure;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Debug;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -22,10 +21,10 @@ namespace Acme.App.Wpf
         {
             var serviceCollection = new ServiceCollection();
 
-            serviceCollection.AddAcmeInfrastructure()
+            serviceCollection.AddLogging(logging => logging.AddDebug())
+                             .AddAcmeInfrastructure()
                              .AddAcmeCore()
-                             .AddSingleton<IDialogService, Dialog>()
-                             .AddSingleton<ILoggerProvider, DebugLoggerProvider>();
+                             .AddSingleton<IDialogService, Dialog>();
 
             var serviceProvider = serviceCollection.BuildServiceProvider();
 

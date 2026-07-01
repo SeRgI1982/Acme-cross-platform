@@ -9,7 +9,6 @@ using Microsoft.UI.Xaml.Controls;
 using Acme.Infrastructure;
 using Acme.Core.Services;
 using Acme.App.Utils;
-using Microsoft.Extensions.Logging.Debug;
 
 namespace Acme.App
 {
@@ -26,10 +25,10 @@ namespace Acme.App
         {
             var serviceCollection = new ServiceCollection();
 
-            serviceCollection.AddAcmeInfrastructure()
+            serviceCollection.AddLogging(logging => logging.AddDebug())
+                             .AddAcmeInfrastructure()
                              .AddAcmeCore()
-                             .AddSingleton<IDialogService, Dialog>()
-                             .AddSingleton<ILoggerProvider, DebugLoggerProvider>();
+                             .AddSingleton<IDialogService, Dialog>();
 
             var serviceProvider = serviceCollection.BuildServiceProvider();
 
