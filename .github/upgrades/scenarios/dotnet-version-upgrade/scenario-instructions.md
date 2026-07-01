@@ -14,9 +14,11 @@
 ## User Preferences
 ### Technical Preferences
 - Ensure the Acme.App.Maui upgrade remains runnable on Windows 10 and does not drop Windows 10 compatibility.
+- Continue execution without touching binary or .exe files.
 
 ## Key Decisions Log
 - 2026-07-01: Confirmed upgrade target is net10.0 LTS with Windows 10 compatibility requirement for MAUI.
+- 2026-07-01: User requested continuing the plan without modifying binary/.exe files.
 
 ## Upgrade Options
 **Source**: .github/upgrades/scenarios/dotnet-version-upgrade/upgrade-options.md

@@ -1,4 +1,5 @@
 ﻿using Acme.Core.Services;
+using Microsoft.Maui.Controls;
 
 namespace Acme.App.Maui.Utils
 {
@@ -6,8 +7,8 @@ namespace Acme.App.Maui.Utils
     {
         public Task ShowMessageAsync(string title, string content)
         {
-            Application.Current?.MainPage?.DisplayAlert(title, content, "OK");
-            return Task.CompletedTask;
+            var page = Application.Current?.Windows.FirstOrDefault()?.Page;
+            return page?.DisplayAlertAsync(title, content, "OK") ?? Task.CompletedTask;
         }
     }
 }
