@@ -4,8 +4,11 @@ namespace Acme.Core.Repositories
 {
     public interface IVideoRepository
     {
-        public Task<IEnumerable<Video>> GetVideosAsync();
+        Task<IEnumerable<Video>> GetVideosAsync();
 
-        public Task<Video?> GetVideoByIdAsync(string id);
+        Task<Video?> GetVideoByIdAsync(string id);
+
+        /// <summary>Persists a new video to the underlying store and returns it (with Id populated).</summary>
+        Task<Video?> AddVideoAsync(Video video);
     }
 }

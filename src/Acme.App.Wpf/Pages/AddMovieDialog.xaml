@@ -1,0 +1,75 @@
+﻿<Window x:Class="Acme.App.Wpf.Pages.AddMovieDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add new movie"
+        Width="480"
+        Height="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>  <!-- 0 Title label -->
+            <RowDefinition Height="Auto"/>  <!-- 1 Title TextBox -->
+            <RowDefinition Height="Auto"/>  <!-- 2 Bullet Text label -->
+            <RowDefinition Height="Auto"/>  <!-- 3 Bullet Text TextBox -->
+            <RowDefinition Height="Auto"/>  <!-- 4 Description label -->
+            <RowDefinition Height="Auto"/>  <!-- 5 Description TextBox (multi-line) -->
+            <RowDefinition Height="Auto"/>  <!-- 6 Duration Minutes row -->
+            <RowDefinition Height="Auto"/>  <!-- 7 Poster URL row -->
+            <RowDefinition Height="*"/>     <!-- 8 spacer -->
+            <RowDefinition Height="Auto"/>  <!-- 9 buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Margin="0,0,0,4" FontWeight="SemiBold">Title *</TextBlock>
+        <TextBox Grid.Row="1" Padding="6" VerticalContentAlignment="Center"
+                 Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!-- Bullet Text -->
+        <TextBlock Grid.Row="2" Margin="0,14,0,4" FontWeight="SemiBold">Bullet Text</TextBlock>
+        <TextBox Grid.Row="3" Padding="6" VerticalContentAlignment="Center"
+                 Text="{Binding BulletText, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!-- Description -->
+        <TextBlock Grid.Row="4" Margin="0,14,0,4" FontWeight="SemiBold">Description</TextBlock>
+        <TextBox Grid.Row="5" Padding="6" VerticalContentAlignment="Top" TextAlignment="Left"
+                 AcceptsReturn="True" Height="90"
+                 Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!-- Duration -->
+        <Grid Grid.Row="6" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" FontWeight="SemiBold">Duration in Minutes</TextBlock>
+            <TextBox Grid.Column="1" Margin="8,0,8,0" Padding="6" VerticalContentAlignment="Center"
+                     Text="{Binding DurationMinutes, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}"/>
+            <TextBlock Grid.Column="2">minutes</TextBlock>
+        </Grid>
+
+        <!-- Poster URL -->
+        <Grid Grid.Row="7" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" FontWeight="SemiBold">URL to Movie Poster</TextBlock>
+            <TextBox Grid.Column="1" Margin="8,0,0,0" Padding="6" VerticalContentAlignment="Center"
+                     Text="{Binding PosterUrl, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="9" HorizontalAlignment="Right" Orientation="Horizontal">
+            <Button Content="Cancel" Width="80" Height="32" Margin="0,0,10,0" Click="OnCancelClick"/>
+            <Button Content="OK" Width="80" Height="32"
+                    IsDefault="True"
+                    IsEnabled="{Binding IsValid, Mode=OneWay}"
+                    Click="OnOkClick"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

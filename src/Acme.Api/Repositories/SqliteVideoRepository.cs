@@ -1,4 +1,4 @@
-using Acme.Api.Data;
+﻿using Acme.Api.Data;
 using Acme.Core.Models;
 using Acme.Core.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -37,16 +37,41 @@ namespace Acme.Api.Repositories
             return entity is null ? null : MapToModel(entity);
         }
 
+        public async Task<Video?> AddVideoAsync(Video video)
+        {
+            if (video is null)
+            {
+                return null;
+            }
+
+            await using var dbContext = await _dbContextFactory.CreateDbContextAsync();
+
+            var entity = new VideoEntity
+            {
+                Id          = string.IsNullOrWhiteSpace(video.Id)      ? Guid.NewGuid().ToString() : video.Id,
+                Title       = video.Title        ?? string.Empty,
+                BulletText  = video.BulletText   ?? string.Empty,
+                Description = video.Description  ?? string.Empty,
+                RunningTime = Math.Max(0, video.Duration),
+                ArtUrl      = video.ArtUrl       ?? string.Empty
+            };
+
+            dbContext.Videos.Add(entity);
+            await dbContext.SaveChangesAsync();
+
+            return MapToModel(entity);
+        }
+
         private static Video MapToModel(VideoEntity entity)
         {
             return new Video
             {
-                Id = entity.Id,
-                Title = entity.Title,
-                BulletText = entity.BulletText,
+                Id          = entity.Id,
+                Title       = entity.Title,
+                BulletText  = entity.BulletText,
                 Description = entity.Description,
-                Duration = entity.RunningTime,
-                ArtUrl = entity.ArtUrl
+                Duration    = entity.RunningTime,
+                ArtUrl      = entity.ArtUrl
             };
         }
     }

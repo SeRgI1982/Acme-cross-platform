@@ -24,7 +24,7 @@ namespace Acme.Infrastructure.Repositories
             Assembly assembly = this.GetType().Assembly;
             var resourceName = assembly.GetName().Name + "." + "Resources" + ".uwpvideos.json";
             using var stream = assembly.GetManifestResourceStream(resourceName);
-            
+
             if (stream is null)
             {
                 return Array.Empty<Video>();
@@ -43,6 +43,11 @@ namespace Acme.Infrastructure.Repositories
 
             var videos = await GetVideosAsync();
             return videos.FirstOrDefault(video => string.Equals(video.Id, id, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public Task<Video?> AddVideoAsync(Video video)
+        {
+            throw new NotSupportedException("FileVideoRepository does not support persistence; it is read-only (bundled resource).");
         }
     }
 }

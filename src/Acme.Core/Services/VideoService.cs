@@ -7,7 +7,6 @@ namespace Acme.Core.Services
 {
     internal class VideoService : IVideoService
     {
-        // Service doesn't need to know what kind of provider deliver data
         private readonly IVideoRepository _repository;
         private readonly ILogger _logger;
 
@@ -15,7 +14,7 @@ namespace Acme.Core.Services
         {
             Guard.IsNotNull(nameof(loggerProvider));
             Guard.IsNotNull(nameof(repository));
-            
+
             _logger = loggerProvider.CreateLogger(nameof(VideoService));
             _repository = repository;
         }
@@ -24,9 +23,6 @@ namespace Acme.Core.Services
         {
             try
             {
-                // Of course, it is simple example but we can provide more features into service (caching, notifications etc.)
-                // If we wish to have application service, it can contains even business logic like in domain services - whole business process
-                // Of course, in thin client, the logic is on the backend side and such service only delegates commands/requests.
                 var videos = await _repository.GetVideosAsync();
                 return videos;
             }
@@ -49,6 +45,39 @@ namespace Acme.Core.Services
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Unable to gather video by id '{id}'.", id);
+                throw;
+            }
+        }
+
+        public async Task<Video?> CreateMovieAsync(AddMovieParameters parameters)
+        {
+            Guard.IsNotNull(parameters, nameof(parameters));
+
+            if (string.IsNullOrWhiteSpace(parameters.Title))
+            {
+                _logger.LogWarning("Create movie rejected: Title is empty.");
+                throw new ArgumentException("Title must not be empty.", nameof(parameters.Title));
+            }
+
+            try
+            {
+                var video = new Video
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    Title = parameters.Title.Trim(),
+                    BulletText = parameters.BulletText ?? string.Empty,
+                    Description = parameters.Description ?? string.Empty,
+                    Duration = Math.Max(0, parameters.DurationMinutes) * 60,
+                    ArtUrl = parameters.PosterUrl ?? string.Empty
+                };
+
+                var result = await _repository.AddVideoAsync(video);
+                _logger.LogInformation("Movie created: '{title}'.", video.Title);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unable to create movie '{title}'.", parameters.Title);
                 throw;
             }
         }

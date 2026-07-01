@@ -4,10 +4,9 @@
       xmlns:converters="clr-namespace:Acme.App.Wpf.Converters"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility-2006"
       x:Name="thePage"
-      Background="White"
-      mc:Ignorable="d">
+      Background="White">
 
     <Page.Resources>
         <converters:UrlToBitmapImageConverter x:Key="UrlToBitmapImageConverter" />
@@ -72,6 +71,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <interactivity:Interaction.Triggers>
@@ -88,6 +88,14 @@
                    FontSize="20"
                    FontWeight="SemiBold"
                    Text="Movies" />
+
+        <Button Grid.Row="0"
+                Grid.Column="0"
+                Margin="0,6,16,12"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Command="{Binding AddMovieCommand}"
+                Content="Add Movie" />
 
         <ListView x:Name="MovesList"
                   Grid.Row="1"

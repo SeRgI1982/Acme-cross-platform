@@ -64,6 +64,46 @@ namespace Acme.Core.ViewModels
             }
         }
 
+        /// <summary>Opens the Add Movie input dialog and, if OK is pressed with a valid title, posts it.</summary>
+        [RelayCommand]
+        private async Task AddMovieAsync()
+        {
+            var parameters = new Acme.Core.Models.AddMovieParameters();
+
+            try
+            {
+                var userOk = await _dialogService.ShowDialogWithInputAsync(parameters);
+                if (!userOk || !parameters.IsValid) return;  // Cancelled or title missing.
+
+                IsBusy = true;
+
+                Video? created = null;
+                try
+                {
+                    created = await _service.CreateMovieAsync(parameters);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Unable to create movie '{title}'.", parameters.Title);
+                }
+
+                if (created is not null)
+                {
+                    Videos = (Videos ?? Array.Empty<Video>()).Concat(new[] { created }).ToArray();
+                    return;
+                }
+
+                // Backend rejected the request without throwing.
+                await _dialogService.ShowMessageAsync(
+                    "Failed to add movie",
+                    "The backend did not accept the movie. Please try again.");
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
         private bool CanMoveNext(int index) => Videos is not null && index + 1 < Videos.Count();
 
         private bool CanMovePrev(int index) => Videos is not null && index - 1 >= 0;
