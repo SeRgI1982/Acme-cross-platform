@@ -53,5 +53,27 @@ namespace Acme.Infrastructure.Repositories
             var model = _mapper.Map<Video>(dto);
             return model;
         }
+
+        public async Task<Video> AddVideoAsync(Video video)
+        {
+            Guard.IsNotNull(video);
+
+            var dto = new CreateVideoDto
+            {
+                Id = video.Id,
+                Title = video.Title,
+                BulletText = video.BulletText,
+                Description = video.Description,
+                RunningTime = video.Duration,
+                ArtUrl = video.ArtUrl
+            };
+
+            var response = await _client.PostAsJsonAsync("api/videos", dto);
+            response.EnsureSuccessStatusCode();
+
+            var resultDto = await response.Content.ReadFromJsonAsync<VideoDto>();
+            var model = _mapper.Map<Video>(resultDto);
+            return model;
+        }
     }
 }

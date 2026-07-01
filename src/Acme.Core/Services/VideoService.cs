@@ -52,5 +52,21 @@ namespace Acme.Core.Services
                 throw;
             }
         }
+
+        public async Task<Video> AddVideoAsync(Video video)
+        {
+            Guard.IsNotNull(video);
+
+            try
+            {
+                var addedVideo = await _repository.AddVideoAsync(video);
+                return addedVideo;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unable to add video.");
+                throw;
+            }
+        }
     }
 }

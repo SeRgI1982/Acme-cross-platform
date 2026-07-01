@@ -1,3 +1,5 @@
+﻿using Acme.Api.Models;
+using Acme.Core.Models;
 using Acme.Core.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,6 +33,28 @@ namespace Acme.Api.Controllers
             }
 
             return Ok(video);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] CreateVideoDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Title))
+            {
+                return BadRequest(new { error = "Title is required." });
+            }
+
+            var video = new Video
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = dto.Title.Trim(),
+                BulletText = dto.BulletText ?? string.Empty,
+                Description = dto.Description ?? string.Empty,
+                Duration = dto.RunningTime,
+                ArtUrl = dto.ArtUrl ?? string.Empty
+            };
+
+            var createdVideo = await _videoService.AddVideoAsync(video);
+            return CreatedAtAction(nameof(GetById), new { id = createdVideo.Id }, createdVideo);
         }
     }
 }

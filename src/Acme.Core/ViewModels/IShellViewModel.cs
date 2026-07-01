@@ -16,5 +16,7 @@ namespace Acme.Core.ViewModels
         IRelayCommand<int> MoveNextCommand { get; }
 
         IRelayCommand<int> MovePrevCommand { get; }
+
+        IAsyncRelayCommand AddMovieCommand { get; }
     }
 }

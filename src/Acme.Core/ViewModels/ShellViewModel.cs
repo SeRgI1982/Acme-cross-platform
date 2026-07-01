@@ -79,5 +79,62 @@ namespace Acme.Core.ViewModels
             SelectedVideoIndex = Videos.Select((v, i) => new { Video = v, Index = i })
                                        .FirstOrDefault(v => v.Video == value)?.Index ?? -1;
         }
+
+        [RelayCommand]
+        private async Task AddMovieAsync()
+        {
+            var fields = new[]
+            {
+                new AddVideoDialogField { Name = "Title", Placeholder = "Enter movie title", IsRequired = true },
+                new AddVideoDialogField { Name = "Bullet Text", Placeholder = "Short description", IsRequired = false },
+                new AddVideoDialogField { Name = "Description", Placeholder = "Full description", IsRequired = false },
+                new AddVideoDialogField { Name = "Duration (Minutes)", Placeholder = "e.g. 120", IsRequired = false },
+                new AddVideoDialogField { Name = "Poster URL", Placeholder = "https://example.com/poster.jpg", IsRequired = false },
+            };
+
+            var result = await _dialogService.ShowAddVideoInputAsync(
+                fields,
+                confirmButtonText: "OK",
+                cancelButtonText: "Cancel");
+
+            if (result is null || !result.Confirmed)
+            {
+                return;
+            }
+
+            IsBusy = true;
+
+            try
+            {
+                var video = new Video
+                {
+                    Title = result.Values.GetValueOrDefault("Title", string.Empty),
+                    BulletText = result.Values.GetValueOrDefault("Bullet Text", string.Empty),
+                    Description = result.Values.GetValueOrDefault("Description", string.Empty),
+                    Duration = int.TryParse(result.Values.GetValueOrDefault("Duration (Minutes)", "0"), out var duration) ? duration * 60 : 0,
+                    ArtUrl = result.Values.GetValueOrDefault("Poster URL", string.Empty)
+                };
+
+                await _service.AddVideoAsync(video);
+
+                // Refresh videos from server and append the new one
+                Videos = (Videos ?? Array.Empty<Video>()).Concat(new[] { video });
+
+                SelectedVideo = video;
+                MovePrevCommand.NotifyCanExecuteChanged();
+                MoveNextCommand.NotifyCanExecuteChanged();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unable to add movie.");
+
+                var errorMessage = ex.Message ?? "Failed to add the movie.";
+                await _dialogService.ShowMessageAsync("Error", errorMessage);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
     }
 }

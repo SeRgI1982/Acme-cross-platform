@@ -44,5 +44,10 @@ namespace Acme.Infrastructure.Repositories
             var videos = await GetVideosAsync();
             return videos.FirstOrDefault(video => string.Equals(video.Id, id, StringComparison.OrdinalIgnoreCase));
         }
+
+        public Task<Video> AddVideoAsync(Video video)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

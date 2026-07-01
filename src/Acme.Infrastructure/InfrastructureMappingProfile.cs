@@ -11,6 +11,10 @@ namespace Acme.Infrastructure
             CreateMap<VideoDto, Video>()
                 .ForMember(model => model.Duration, 
                            mapper => mapper.MapFrom(dto => dto.RunningTime));
+
+            CreateMap<CreateVideoDto, Video>()
+                .ForMember(model => model.Duration, 
+                           mapper => mapper.MapFrom(dto => dto.RunningTime));
         }
     }
 }
