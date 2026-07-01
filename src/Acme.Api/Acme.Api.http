@@ -1,0 +1,11 @@
+@Acme.Api_HostAddress = http://localhost:5280
+
+GET {{Acme.Api_HostAddress}}/api/videos
+Accept: application/json
+
+###
+
+GET {{Acme.Api_HostAddress}}/api/videos/tt0076759
+Accept: application/json
+
+###

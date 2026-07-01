@@ -53,5 +53,16 @@ namespace Acme.Infrastructure.Repositories
 
             return Task.FromResult(videos.AsEnumerable());
         }
+
+        public async Task<Video?> GetVideoByIdAsync(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return null;
+            }
+
+            var videos = await GetVideosAsync();
+            return videos.FirstOrDefault(video => string.Equals(video.Id, id, StringComparison.OrdinalIgnoreCase));
+        }
     }
 }

@@ -5,5 +5,7 @@ namespace Acme.Core.Repositories
     public interface IVideoRepository
     {
         public Task<IEnumerable<Video>> GetVideosAsync();
+
+        public Task<Video?> GetVideoByIdAsync(string id);
     }
 }

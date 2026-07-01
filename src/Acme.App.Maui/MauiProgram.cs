@@ -18,7 +18,7 @@ namespace Acme.App.Maui
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 })
-                .Services.AddAcmeInfrastructure()
+                .Services.AddAcmeInfrastructure("http://localhost:5280/")
                          .AddAcmeCore()
                          .AddSingleton<IDialogService, Utils.Dialog>();
 

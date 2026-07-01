@@ -7,13 +7,16 @@ namespace Acme.Infrastructure
 {
     public static class Extensions
     {
-        public static IServiceCollection AddAcmeInfrastructure(this IServiceCollection services)
+        public static IServiceCollection AddAcmeInfrastructure(this IServiceCollection services, string? apiBaseAddress = null)
         {
+            var baseAddress = string.IsNullOrWhiteSpace(apiBaseAddress)
+                ? "http://localhost:5280/"
+                : apiBaseAddress;
+
             services.AddAutoMapper(opt => opt.AddProfile<InfrastructureMappingProfile>())
-                    //.AddSingleton<IVideoRepository, InMemoryVideoRepository>()
-                    .AddSingleton<IVideoRepository, FileVideoRepository>();
-                    //.AddHttpClient<IVideoRepository, WebApiVideoRepository>(
-                    //client => client.BaseAddress = new Uri(@"https://your.apiwebsite.com/"));
+                    .AddHttpClient<IVideoRepository, WebApiVideoRepository>(
+                        client => client.BaseAddress = new Uri(baseAddress));
+
             return services;
         }
     }

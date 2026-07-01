@@ -36,5 +36,13 @@ namespace Acme.Infrastructure.Repositories
             var models = _mapper.Map<IEnumerable<Video>>(dtos);
             return models;
         }
+
+        public async Task<Video?> GetVideoByIdAsync(string id)
+        {
+            Guard.IsNotNullOrWhiteSpace(id);
+
+            var videos = await GetVideosAsync();
+            return videos.FirstOrDefault(video => string.Equals(video.Id, id, StringComparison.OrdinalIgnoreCase));
+        }
     }
 }

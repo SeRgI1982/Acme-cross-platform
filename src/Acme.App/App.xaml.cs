@@ -26,7 +26,7 @@ namespace Acme.App
             var serviceCollection = new ServiceCollection();
 
             serviceCollection.AddLogging(logging => logging.AddDebug())
-                             .AddAcmeInfrastructure()
+                             .AddAcmeInfrastructure("http://localhost:5280/")
                              .AddAcmeCore()
                              .AddSingleton<IDialogService, Dialog>();
 

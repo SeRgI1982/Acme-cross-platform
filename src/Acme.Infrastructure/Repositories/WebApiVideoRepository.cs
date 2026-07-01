@@ -3,6 +3,7 @@ using Acme.Core.Repositories;
 using Acme.Infrastructure.Dtos;
 using AutoMapper;
 using CommunityToolkit.Diagnostics;
+using System.Net;
 using System.Net.Http.Json;
 
 namespace Acme.Infrastructure.Repositories
@@ -23,11 +24,34 @@ namespace Acme.Infrastructure.Repositories
 
         public async Task<IEnumerable<Video>> GetVideosAsync()
         {
-            string requestUri = "videos.json";
+            const string requestUri = "api/videos";
             var result = await _client.GetFromJsonAsync<List<VideoDto>>(requestUri);
             var dtos = result ?? new List<VideoDto>();
             var models = _mapper.Map<IEnumerable<Video>>(dtos);
             return models;
+        }
+
+        public async Task<Video?> GetVideoByIdAsync(string id)
+        {
+            Guard.IsNotNullOrWhiteSpace(id);
+
+            VideoDto? dto;
+            try
+            {
+                dto = await _client.GetFromJsonAsync<VideoDto>($"api/videos/{id}");
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+            {
+                return null;
+            }
+
+            if (dto is null)
+            {
+                return null;
+            }
+
+            var model = _mapper.Map<Video>(dto);
+            return model;
         }
     }
 }

@@ -36,5 +36,21 @@ namespace Acme.Core.Services
                 throw;
             }
         }
+
+        public async Task<Video?> GetVideoByIdAsync(string id)
+        {
+            Guard.IsNotNullOrWhiteSpace(id);
+
+            try
+            {
+                var video = await _repository.GetVideoByIdAsync(id);
+                return video;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unable to gather video by id '{id}'.", id);
+                throw;
+            }
+        }
     }
 }
