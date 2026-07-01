@@ -3,14 +3,15 @@
   "operationId": "86e2e015-96cd-4ec8-a611-128eec7d7e79",
   "description": "Upgrade .NET projects to newer .NET versions, including guidance on current release status, support lifecycle (LTS/STS), and recommended upgrade targets.",
   "startTime": "2026-07-01T07:23:05.2267451Z",
-  "lastUpdateTime": "2026-07-01T07:55:23.0985598Z",
+  "lastUpdateTime": "2026-07-01T07:58:38.652854Z",
   "properties": {
     "UpgradeTargetFramework": "net10.0",
     "taskStates": {
       "01-prerequisites-and-baseline": "Completed",
       "02-enable-central-package-management": "Completed",
       "03-upgrade-acme-app-winforms": "Completed",
-      "04-upgrade-acme-app-maui": "Completed"
+      "04-upgrade-acme-app-maui": "Completed",
+      "05-upgrade-acme-app-wpf": "Completed"
     }
   },
   "folderPath": ""

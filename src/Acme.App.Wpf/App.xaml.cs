@@ -39,7 +39,7 @@ namespace Acme.App.Wpf
             
         }
 
-        private Window _window;
+        private Window? _window;
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
